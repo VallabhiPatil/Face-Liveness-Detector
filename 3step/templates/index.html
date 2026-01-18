@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liveness Detection</title>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; }
+        video { width: 60%; }
+        button { font-size: 20px; padding: 10px 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Liveness Detection</h1>
+    <img src="{{ url_for('video') }}" width="640" height="480">
+    <br>
+    <button onclick="startLiveness()">Start</button>
+    <h2 id="status"></h2>
+    <h2 id="final-result"></h2>
+
+    <script>
+        function startLiveness() {
+            fetch('/start')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('status').innerText = "Perform actions: " + data.actions.join(" and ");
+                    checkResult();
+                });
+        }
+
+        function checkResult() {
+            setTimeout(() => {
+                fetch('/result')
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('final-result').innerText = "Liveness Result: " + data.result;
+                    });
+            }, 12000);  // Wait 12 seconds for actions to complete
+        }
+    </script>
+</body>
+</html>
